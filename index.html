@@ -139,6 +139,13 @@ section{padding-block:52px;position:relative}
 .steps b{display:block;font-family:var(--hand)}
 .steps .dot{width:38px;height:38px;display:grid;place-items:center;font-family:var(--display);font-size:22px;background:var(--sun-soft);border:2.5px solid var(--ink);border-radius:50% 46% 52% 48%}
 
+/* party */
+.party{margin-top:34px;display:grid;gap:18px}
+.party h3{font-size:clamp(26px,3.6vw,34px)}
+.party .vid{max-width:760px;margin-inline:auto;width:100%}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink);cursor:zoom-in;box-shadow:0 6px 14px rgba(20,30,50,.15)}
+
 /* schedule */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .tab{font-family:var(--hand);font-size:16px;font-weight:700;padding:9px 22px;border-radius:16px 22px 16px 24px / 22px 16px 24px 16px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
@@ -151,6 +158,18 @@ section{padding-block:52px;position:relative}
 .row::after{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:-4px;width:8px;border-radius:6px;background:var(--tone,var(--boys))}
 .meta{margin-top:16px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .link{background:none;border:0;padding:0;font:inherit;color:var(--bordeaux);text-decoration:underline wavy;text-underline-offset:4px;cursor:pointer}
+
+/* groups */
+.gsec{display:grid;gap:26px}
+.ghead{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:30px;color:var(--tone,var(--boys));margin-bottom:12px}
+.ghead::after{content:"";flex:1;border-top:2.5px dashed var(--line)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.gcard{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
+.gcard::after{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:-4px;width:8px;border-radius:6px;background:var(--tone,var(--boys))}
+.gcard .grade{font-family:var(--display);font-size:28px;color:var(--tone,var(--boys));line-height:1.1}
+.gcard small{color:var(--muted);font-size:14px}
+.gcard .btn{margin-top:auto;padding:8px 18px;font-size:15px;justify-content:center}
+.gnote{margin-top:6px;color:var(--muted);font-size:15px}
 
 /* archive */
 .events{display:grid;gap:30px}
@@ -225,7 +244,8 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="#schedule">זמני לימוד</a>
-      <a href="#campaign">מבצע פעיל</a>
+      <a href="#groups">הקבוצות שלנו</a>
+      <a href="#campaign">מבצע חנוכה</a>
       <a href="#archive">מה עשינו</a>
       <a href="#support">השתתפות חודשית</a>
       <a class="cta" href="#join">איך מצטרפים</a>
@@ -302,23 +322,28 @@ footer img{height:44px;width:auto}
     <div class="meta">
       <span id="schedNote"></span>
       <button class="link" type="button" data-zoomsrc="./schedule2.jpg" data-zoomalt="מערכת השעות">לצפייה במערכת המעוצבת</button>
+      <a href="#groups" class="link">לחומרי הקבוצות</a>
     </div>
+  </div></section>
+
+  <section id="groups"><div class="wrap">
+    <div class="sec-head">
+      <h2>הקבוצות שלנו</h2>
+      <p>לכל קבוצה יש תיקייה משלה עם חוברות, סרטונים וחומרי לימוד. בוחרים את הקבוצה של הילד ולוחצים.</p>
+    </div>
+    <div class="gsec" id="groupsList"></div>
+    <p class="gnote">התיקיות לצפייה והורדה בלבד.</p>
   </div></section>
 
   <section id="campaign"><div class="wrap">
     <div class="sec-head">
-      <h2>המבצע הנוכחי</h2>
+      <h2>מבצע חנוכה תשפ״ז: שמירת הלשון</h2>
     </div>
     <div class="campaign rough">
       <div class="cover">
-        <div class="sticker" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="#f1b73f" stroke="#2a3342" stroke-width="2.5" stroke-linejoin="round" filter="url(#wob)"><path d="M50 4l10 14 17-5 2 17 17 4-8 15 12 13-15 9 1 17-17-2-7 16-12-12-14 10-5-17-17-2 3-17-13-11 14-10-3-17 17 1 6-16Z"/></svg>
-          <span>פעיל<br>עכשיו</span>
-        </div>
         <img src="./lashon-cover.jpg" alt="שער החוברת של מבצע חנוכה, שמירת הלשון" data-zoom>
       </div>
       <div>
-        <h3>מבצע חנוכה תשפ״ז: שמירת הלשון</h3>
         <p class="verse">״מי האיש החפץ חיים… נצר לשונך מרע״ (תהלים לד)</p>
         <figure class="vid"><video controls preload="metadata" playsinline poster="./mivtza-poster.jpg" aria-label="סרטון מבצע חנוכה, שמירת הלשון"><source src="./mivtza.mp4" type="video/mp4"></video></figure>
         <ol class="steps">
@@ -420,6 +445,14 @@ const SITE = {
   },
   events: [
     {
+      when:"חנוכה תשפ״ז",
+      title:"מסיבת חנוכה וסיום מבצע שמירת הלשון",
+      text:"ילדים והורים התכנסו באולם בית הכנסת למסיבת חנוכה, לסיום המבצע. בסרטון: רגעים מהמסיבה והגרלת הפרסים.",
+      cover:"./party1.jpg", coverAlt:"אולם בית הכנסת במסיבת החנוכה",
+      video:["./party.mp4","./party-poster.jpg"],
+      thumbs:[["./party2.jpg","מסיבת החנוכה"],["./party3.jpg","מסיבת החנוכה"],["./party4.jpg","הפרסים במסיבת החנוכה"],["./party5.jpg","הגרלת הפרסים במסיבת החנוכה"]]
+    },
+    {
       when:"ט״ז בחשוון תשפ״ז",
       title:"תפילה להצלחת עם ישראל, בחירות תשפ״ז",
       text:"ילדי התלמוד תורה התכנסו בבית הכנסת לתפילה משותפת להצלחת עם ישראל ביום הבחירות. בסיום חולק כיבוד לילדים.",
@@ -492,9 +525,28 @@ document.getElementById('events').innerHTML=SITE.events.map(e=>`
       <div class="when">${esc(e.when)}</div>
       <h3>${esc(e.title)}</h3>
       <p>${esc(e.text)}</p>
+      ${e.video?`<figure class="vid"><video controls preload="metadata" playsinline poster="${esc(e.video[1])}" aria-label="${esc(e.title)}"><source src="${esc(e.video[0])}" type="video/mp4"></video></figure>`:''}
       ${e.thumbs.length?`<div class="thumbs">${e.thumbs.map(t=>`<img src="${esc(t[0])}" alt="${esc(t[1])}" data-zoom>`).join('')}</div>`:''}
     </div>
   </article>`).join('');
+
+/* קבוצות וחומרים: קישורי התיקיות בדרייב, לפי הסדר בלוח זמני הלימוד */
+const GROUP_FOLDERS={
+  boys:['1Dv1SiLSp8RE5Yduw59KPfErhh5OV2ydt','1S809tWHNNwcptiKoqZBAi8plfltAlsP9','1PN4UWNMRmtwLmFRgA4_7zLQmT5DfWvHc','1lCQ_vhXwlJ4FHbsVM7ocxezivq9Fj_na'],
+  girls:['1DAFvMT2ROiEwqe_0dx_8kqd-qaK0PS9c','1IJxN1qPiCGFNUpwfO3mVMlnWDiTgOpEw','1M9yfN_OZIawZ8oQHnlyUDuMiKqGjA_He','1g7Us8Dum0zkLwqElVWMKlAGZut9znpey'],
+  gan:['1waOkGtfpF5gbrBwrrFvnRcnNDru7bdpL']
+};
+const GROUP_TITLES={boys:'בנים',girls:'בנות',gan:'גן חובה'};
+document.getElementById('groupsList').innerHTML=Object.keys(GROUP_TITLES).map(k=>`
+  <div style="--tone:${TONES[k]}">
+    <div class="ghead">${GROUP_TITLES[k]}</div>
+    <div class="gcards">${SITE.schedule[k].map((r,i)=>`
+      <div class="gcard rough dash" style="--tone:${TONES[k]}">
+        <div class="grade">${esc(r.grade)}</div>
+        <small>${esc(r.who||'')}</small>
+        <a class="btn ghost" href="https://drive.google.com/drive/folders/${GROUP_FOLDERS[k][i]}" target="_blank" rel="noopener">לחומרי הקבוצה</a>
+      </div>`).join('')}</div>
+  </div>`).join('');
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
