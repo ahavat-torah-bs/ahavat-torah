@@ -570,7 +570,7 @@ document.getElementById('groupsList').innerHTML=Object.keys(GROUP_TITLES).map(k=
 
 /* עמודי קבוצות: כל קבוצה מקבלת עמוד משלה. מוסיפים חומרים כאן: 'boys-1' הוא כיתות ג׳–ד׳ בנים (מספר הקבוצה בלוח הזמנים מתחיל מ-0).
    סוגי חומר: {t:'image',title,src}, {t:'video',title,src,poster}, {t:'file',title,href} */
-const MATERIALS=(()=>{const mk=(p,alt,n=8)=>Array.from({length:n},(_,i)=>({t:'image',title:alt,src:'./'+p+(i+1)+'.jpg'}));const b=mk('gb','הרב ברוך גלמן עם תלמיד הקבוצה ותעודת הערכה'),m=mk('gm','הרב יעקב מוסאי עם תלמיד הקבוצה ותעודת הערכה');return {'girls-0':mk('gg','המלמדת רננה וסרטייל עם תלמידה ותעודת הערכה'),'gan-0':mk('gn','המלמדת אליענה מאיר עם תלמידה ותעודת הערכה',1),'boys-1':m.filter((_,i)=>i!==5),'boys-2':b,'boys-3':[m[5]]};})();
+const MATERIALS=(()=>{const mk=(p,alt,n=8)=>Array.from({length:n},(_,i)=>({t:'image',title:alt,src:'./'+p+(i+1)+'.jpg'}));const b=mk('gb','הרב ברוך גלמן עם תלמיד הקבוצה ותעודת הערכה'),m=mk('gm','הרב יעקב מוסאי עם תלמיד הקבוצה ותעודת הערכה');return {'girls-2':mk('gh','המלמדת עם תלמידת הקבוצה ותעודת הערכה',5),'girls-0':mk('gg','המלמדת רננה וסרטייל עם תלמידה ותעודת הערכה'),'gan-0':mk('gn','המלמדת אליענה מאיר עם תלמידה ותעודת הערכה',1),'boys-1':m.filter((_,i)=>i!==5),'boys-2':b,'boys-3':[m[5]]};})();
 function groupPage(k,i){
   const r=SITE.schedule[k]&&SITE.schedule[k][i]; if(!r) return false;
   const mats=MATERIALS[k+'-'+i]||[];
