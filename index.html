@@ -183,7 +183,7 @@ body.gmode main>:not(#gpage),body.gmode .join{display:none}
 .gp-block h3{font-size:26px}
 .gp-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .gp-imgs figure{margin:0;display:grid;gap:6px}
-.gp-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink);cursor:zoom-in;box-shadow:0 6px 14px rgba(20,30,50,.15)}
+.gp-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink);cursor:zoom-in;box-shadow:0 6px 14px rgba(20,30,50,.15)}
 .gp-imgs figcaption{font-size:14px;color:var(--muted)}
 .gp-vids{display:grid;gap:18px}
 .gp-vids .vid{max-width:760px;margin:0}
@@ -449,7 +449,7 @@ const SITE = {
   schedule: {
     boys: [
       {grade:"כיתות א׳–ב׳", who:"הרב יחזקאל אהרוני", place:"מקלט", times:[["ראשון, רביעי","17:00–17:35"],["שני","17:40–18:15"]]},
-      {grade:"כיתות ג׳–ד׳", who:"הרב נהוראי גול", place:"מקלט", times:[["ראשון, שני, רביעי","17:40–18:15"]]},
+      {grade:"כיתות ג׳–ד׳", who:"הרב יעקב מוסאי", place:"מקלט", times:[["ראשון, שני, רביעי","17:40–18:15"]]},
       {grade:"כיתות ה׳–ו׳", who:"הרב ברוך גלמן", place:"ביום ראשון: בית המדרש. בשאר הימים: ספרייה", times:[["ראשון, שני, רביעי","18:00–18:35"]]},
       {grade:"כיתות ו׳–ט׳", who:"הרב יעקב מוסאי", place:"ספרייה", times:[["שלישי","18:50–19:40"]]}
     ],
@@ -570,7 +570,7 @@ document.getElementById('groupsList').innerHTML=Object.keys(GROUP_TITLES).map(k=
 
 /* עמודי קבוצות: כל קבוצה מקבלת עמוד משלה. מוסיפים חומרים כאן: 'boys-1' הוא כיתות ג׳–ד׳ בנים (מספר הקבוצה בלוח הזמנים מתחיל מ-0).
    סוגי חומר: {t:'image',title,src}, {t:'video',title,src,poster}, {t:'file',title,href} */
-const MATERIALS={};
+const MATERIALS=(()=>{const mk=(p,alt)=>Array.from({length:8},(_,i)=>({t:'image',title:alt,src:'./'+p+(i+1)+'.jpg'}));const b=mk('gb','הרב ברוך גלמן עם תלמיד הקבוצה ותעודת הערכה'),m=mk('gm','הרב יעקב מוסאי עם תלמיד הקבוצה ותעודת הערכה');return {'boys-1':m,'boys-2':b,'boys-3':m};})();
 function groupPage(k,i){
   const r=SITE.schedule[k]&&SITE.schedule[k][i]; if(!r) return false;
   const mats=MATERIALS[k+'-'+i]||[];
@@ -583,7 +583,7 @@ function groupPage(k,i){
     <div class="gp-meta">${r.who?`<span><b>מלמד/ת:</b> ${esc(r.who)}</span>`:''}${r.place?`<span><b>מקום:</b> ${esc(r.place)}</span>`:''}${times?`<span><b>זמנים:</b> ${times}</span>`:''}</div>
     ${mats.length?'':'<div class="gp-empty rough dash">החומרים של הקבוצה יעלו כאן בקרוב.</div>'}
     ${vids.length?`<div class="gp-block"><h3>סרטונים</h3><div class="gp-vids">${vids.map(v=>`<figure class="vid"><video controls preload="metadata" playsinline ${v.poster?`poster="${esc(v.poster)}"`:''} aria-label="${esc(v.title||'')}"><source src="${esc(v.src)}" type="video/mp4"></video></figure>`).join('')}</div></div>`:''}
-    ${imgs.length?`<div class="gp-block"><h3>תמונות</h3><div class="gp-imgs">${imgs.map(m=>`<figure><img src="${esc(m.src)}" alt="${esc(m.title||'')}" data-zoom>${m.title?`<figcaption>${esc(m.title)}</figcaption>`:''}</figure>`).join('')}</div></div>`:''}
+    ${imgs.length?`<div class="gp-block"><h3>תמונות</h3><div class="gp-imgs">${imgs.map(m=>`<figure><img src="${esc(m.src)}" alt="${esc(m.title||'')}" data-zoom>${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div></div>`:''}
     ${files.length?`<div class="gp-block"><h3>קבצים להורדה</h3><div class="gp-files">${files.map(f=>`<a class="btn ghost" href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.title)}</a>`).join('')}</div></div>`:''}`;
   return true;
 }
