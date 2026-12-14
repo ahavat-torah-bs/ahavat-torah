@@ -170,6 +170,25 @@ section{padding-block:52px;position:relative}
 .gcard small{color:var(--muted);font-size:14px}
 .gcard .btn{margin-top:auto;padding:8px 18px;font-size:15px;justify-content:center}
 .gnote{margin-top:6px;color:var(--muted);font-size:15px}
+#gpage{display:none}
+body.gmode #gpage{display:block}
+body.gmode main>:not(#gpage),body.gmode .join{display:none}
+#gpage{padding-block:34px 60px}
+.gback{display:inline-block;margin-bottom:18px;font-family:var(--hand);font-weight:700;color:var(--bordeaux);text-decoration:none}
+.gback:hover{text-decoration:underline}
+.gp-head h2{font-size:clamp(34px,5vw,50px);color:var(--tone,var(--boys));line-height:1.1}
+.gp-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 26px;color:var(--muted)}
+.gp-meta b{color:var(--ink);font-family:var(--hand)}
+.gp-block{margin-bottom:34px;display:grid;gap:14px}
+.gp-block h3{font-size:26px}
+.gp-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gp-imgs figure{margin:0;display:grid;gap:6px}
+.gp-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink);cursor:zoom-in;box-shadow:0 6px 14px rgba(20,30,50,.15)}
+.gp-imgs figcaption{font-size:14px;color:var(--muted)}
+.gp-vids{display:grid;gap:18px}
+.gp-vids .vid{max-width:760px;margin:0}
+.gp-files{display:flex;flex-wrap:wrap;gap:10px}
+.gp-empty{padding:26px;text-align:center;color:var(--muted)}
 
 /* archive */
 .events{display:grid;gap:30px}
@@ -329,11 +348,12 @@ footer img{height:44px;width:auto}
   <section id="groups"><div class="wrap">
     <div class="sec-head">
       <h2>הקבוצות שלנו</h2>
-      <p>לכל קבוצה יש תיקייה משלה עם חוברות, סרטונים וחומרי לימוד. בוחרים את הקבוצה של הילד ולוחצים.</p>
+      <p>לכל קבוצה יש עמוד משלה עם חומרי הלימוד, תמונות וסרטונים. בוחרים את הקבוצה של הילד ולוחצים.</p>
     </div>
     <div class="gsec" id="groupsList"></div>
-    <p class="gnote">התיקיות לצפייה והורדה בלבד.</p>
   </div></section>
+
+  <section id="gpage"><div class="wrap" id="gpageBody"></div></section>
 
   <section id="campaign"><div class="wrap">
     <div class="sec-head">
@@ -450,7 +470,7 @@ const SITE = {
       text:"ילדים והורים התכנסו באולם בית הכנסת למסיבת חנוכה, לסיום המבצע. בסרטון: רגעים מהמסיבה והגרלת הפרסים.",
       cover:"./party1.jpg", coverAlt:"אולם בית הכנסת במסיבת החנוכה",
       video:["./party.mp4","./party-poster.jpg"],
-      thumbs:[["./party2.jpg","מסיבת החנוכה"],["./party3.jpg","מסיבת החנוכה"],["./party4.jpg","הפרסים במסיבת החנוכה"],["./party5.jpg","הגרלת הפרסים במסיבת החנוכה"]]
+      thumbs:[["./party2.jpg","מסיבת החנוכה"],["./partyc.jpg","מסיבת החנוכה"],["./party4.jpg","הפרסים במסיבת החנוכה"],["./party5.jpg","הגרלת הפרסים במסיבת החנוכה"]]
     },
     {
       when:"ט״ז בחשוון תשפ״ז",
@@ -544,9 +564,37 @@ document.getElementById('groupsList').innerHTML=Object.keys(GROUP_TITLES).map(k=
       <div class="gcard rough dash" style="--tone:${TONES[k]}">
         <div class="grade">${esc(r.grade)}</div>
         <small>${esc(r.who||'')}</small>
-        <a class="btn ghost" href="https://drive.google.com/drive/folders/${GROUP_FOLDERS[k][i]}" target="_blank" rel="noopener">לחומרי הקבוצה</a>
+        <a class="btn ghost" href="#g-${k}-${i}">לעמוד הקבוצה</a>
       </div>`).join('')}</div>
   </div>`).join('');
+
+/* עמודי קבוצות: כל קבוצה מקבלת עמוד משלה. מוסיפים חומרים כאן: 'boys-1' הוא כיתות ג׳–ד׳ בנים (מספר הקבוצה בלוח הזמנים מתחיל מ-0).
+   סוגי חומר: {t:'image',title,src}, {t:'video',title,src,poster}, {t:'file',title,href} */
+const MATERIALS={};
+function groupPage(k,i){
+  const r=SITE.schedule[k]&&SITE.schedule[k][i]; if(!r) return false;
+  const mats=MATERIALS[k+'-'+i]||[];
+  const imgs=mats.filter(m=>m.t==='image'), vids=mats.filter(m=>m.t==='video'), files=mats.filter(m=>m.t==='file');
+  const kind={boys:'בנים',girls:'בנות',gan:'גן חובה'}[k];
+  const times=(r.times||[]).map(t=>`${esc(t[0])}: ${esc(t[1])}`).join(' · ');
+  document.getElementById('gpageBody').innerHTML=`
+    <a class="gback" href="#groups">← כל הקבוצות</a>
+    <div class="gp-head" style="--tone:${TONES[k]}"><h2>${kind}, ${esc(r.grade)}</h2></div>
+    <div class="gp-meta">${r.who?`<span><b>מלמד/ת:</b> ${esc(r.who)}</span>`:''}${r.place?`<span><b>מקום:</b> ${esc(r.place)}</span>`:''}${times?`<span><b>זמנים:</b> ${times}</span>`:''}</div>
+    ${mats.length?'':'<div class="gp-empty rough dash">החומרים של הקבוצה יעלו כאן בקרוב.</div>'}
+    ${vids.length?`<div class="gp-block"><h3>סרטונים</h3><div class="gp-vids">${vids.map(v=>`<figure class="vid"><video controls preload="metadata" playsinline ${v.poster?`poster="${esc(v.poster)}"`:''} aria-label="${esc(v.title||'')}"><source src="${esc(v.src)}" type="video/mp4"></video></figure>`).join('')}</div></div>`:''}
+    ${imgs.length?`<div class="gp-block"><h3>תמונות</h3><div class="gp-imgs">${imgs.map(m=>`<figure><img src="${esc(m.src)}" alt="${esc(m.title||'')}" data-zoom>${m.title?`<figcaption>${esc(m.title)}</figcaption>`:''}</figure>`).join('')}</div></div>`:''}
+    ${files.length?`<div class="gp-block"><h3>קבצים להורדה</h3><div class="gp-files">${files.map(f=>`<a class="btn ghost" href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.title)}</a>`).join('')}</div></div>`:''}`;
+  return true;
+}
+function route(){
+  const m=/^#g-(boys|girls|gan)-(\d+)$/.exec(location.hash);
+  if(m&&groupPage(m[1],+m[2])){document.body.classList.add('gmode');window.scrollTo(0,0);return;}
+  const was=document.body.classList.contains('gmode');
+  document.body.classList.remove('gmode');
+  if(was){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();else window.scrollTo(0,0);}
+}
+addEventListener('hashchange',route);route();
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
